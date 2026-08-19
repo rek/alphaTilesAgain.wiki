@@ -105,35 +105,35 @@ We would like your view on the naming before we build, since it is the part that
 
 ## Proposed work, as GitHub issues
 
-Seventeen issues, grouped by the kind of work. The first group is deliberately first: it is cheap, needs no engineering design, and delivers three of your scope items.
+Seventeen issues, grouped by the kind of work. All are now open on GitHub under the [**Cantonese v1** milestone](https://github.com/rek/alphaTilesAgain/milestone/1) — each title below links to its issue. The first group is deliberately first: it is cheap, needs no engineering design, and delivers three of your scope items.
 
 ### Content & configuration — no engineering
 
 *Unblocks three scope items by editing the language pack. The mechanics are already built and tested. Target: about 20 games in total.*
 
-1. **Switch on picture-matching games** — pairs, scatter and picture-to-word. Images already exist.
-2. **Switch on character-matching games** — build-the-word, syllable segmentation, the Wordle-style game, find-the-missing-character.
-3. **Switch on the remaining audio games** — listening bingo, the sliding-tile game, the browse-and-listen screens.
-4. **Add game names to the language pack** — needed for the labelled menu.
-5. **Populate the Resources list** — currently empty, which leaves the teacher and self-learner screen blank.
-6. **Replace the placeholder contact address** — `yue@example.com` is what ships today, and the feedback feature depends on it.
-7. **Author adult daily-phrase content** — written and recorded by your team. Blocks the adult track.
+1. **[Switch on picture-matching games](https://github.com/rek/alphaTilesAgain/issues/34)** — pairs, scatter and picture-to-word. Images already exist.
+2. **[Switch on character-matching games](https://github.com/rek/alphaTilesAgain/issues/35)** — build-the-word, syllable segmentation, the Wordle-style game, find-the-missing-character.
+3. **[Switch on the remaining audio games](https://github.com/rek/alphaTilesAgain/issues/36)** — listening bingo, the sliding-tile game, the browse-and-listen screens.
+4. **[Add game names to the language pack](https://github.com/rek/alphaTilesAgain/issues/37)** — needed for the labelled menu.
+5. **[Populate the Resources list](https://github.com/rek/alphaTilesAgain/issues/38)** — currently empty, which leaves the teacher and self-learner screen blank.
+6. **[Replace the placeholder contact address](https://github.com/rek/alphaTilesAgain/issues/39)** — `yue@example.com` is what ships today, and the feedback feature depends on it.
+7. **[Author adult daily-phrase content](https://github.com/rek/alphaTilesAgain/issues/40)** — written and recorded by your team. Blocks the adult track.
 
 ### New features
 
-8. **Feedback page** — opens the device mail app to the contact address.
-9. **Self-test mode** — ungraded, score shown at the end, nothing stored.
-10. **Children / adult track split** — design first, per the section above.
-11. **Settings screen with a game-names toggle** — the app has no settings page today.
+8. **[Feedback page](https://github.com/rek/alphaTilesAgain/issues/41)** — opens the device mail app to the contact address.
+9. **[Self-test mode](https://github.com/rek/alphaTilesAgain/issues/42)** — ungraded, score shown at the end, nothing stored.
+10. **[Children / adult track split](https://github.com/rek/alphaTilesAgain/issues/43)** — design first, per the section above.
+11. **[Settings screen with a game-names toggle](https://github.com/rek/alphaTilesAgain/issues/44)** — the app has no settings page today.
 
 ### Finishing work already in progress
 
-12. **Fix the writing-practice audio** — play the character, not the phrase containing it. Your replacement recordings are already in hand.
-13. **Resolve stroke-data licensing** — now owned; blocks release of the writing game until closed.
-14. **Close the browser gaps** — audio currently stays silent until the user taps something, some layouts overflow, and the app cannot be installed from the browser. **A launch blocker now that web is a first-release target.**
-15. **Set up over-the-air updates** — so content fixes reach users without a store review.
-16. **Connect analytics** — for usage and time in app.
-17. **Investigate the iPhone report** — deferred until after the first release.
+12. **[Fix the writing-practice audio](https://github.com/rek/alphaTilesAgain/issues/45)** — play the character, not the phrase containing it. Your replacement recordings are already in hand.
+13. **[Resolve stroke-data licensing](https://github.com/rek/alphaTilesAgain/issues/46)** — now owned; blocks release of the writing game until closed.
+14. **[Close the browser gaps](https://github.com/rek/alphaTilesAgain/issues/47)** — audio currently stays silent until the user taps something, some layouts overflow, and the app cannot be installed from the browser. **A launch blocker now that web is a first-release target.**
+15. **[Set up over-the-air updates](https://github.com/rek/alphaTilesAgain/issues/48)** — so content fixes reach users without a store review.
+16. **[Connect analytics](https://github.com/rek/alphaTilesAgain/issues/49)** — for usage and time in app.
+17. **[Investigate the iPhone report](https://github.com/rek/alphaTilesAgain/issues/50)** — deferred until after the first release.
 
 ---
 
