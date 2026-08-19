@@ -105,7 +105,7 @@ We would like your view on the naming before we build, since it is the part that
 
 ## Proposed work, as GitHub issues
 
-Seventeen issues, grouped by the kind of work. All are now open on GitHub under the [**Cantonese v1** milestone](https://github.com/rek/alphaTilesAgain/milestone/1) — each title below links to its issue. The first group is deliberately first: it is cheap, needs no engineering design, and delivers three of your scope items.
+Eighteen issues, grouped by the kind of work. All are now open on GitHub under the [**Cantonese v1** milestone](https://github.com/rek/alphaTilesAgain/milestone/1) — each title below links to its issue. The first group is deliberately first: it is cheap, needs no engineering design, and delivers three of your scope items.
 
 ### Content & configuration — no engineering
 
@@ -129,11 +129,12 @@ Seventeen issues, grouped by the kind of work. All are now open on GitHub under 
 ### Finishing work already in progress
 
 12. **[Close out the writing-practice audio change](https://github.com/rek/alphaTilesAgain/issues/45)** — the fix has already landed; this is verification and housekeeping.
-13. **[Resolve stroke-data licensing](https://github.com/rek/alphaTilesAgain/issues/46)** — now owned; blocks release of the writing game until closed.
-14. **[Close the browser gaps](https://github.com/rek/alphaTilesAgain/issues/47)** — audio currently stays silent until the user taps something, some layouts overflow, and the app cannot be installed from the browser. **A launch blocker now that web is a first-release target.**
-15. **[Set up over-the-air updates](https://github.com/rek/alphaTilesAgain/issues/48)** — so content fixes reach users without a store review.
-16. **[Connect analytics](https://github.com/rek/alphaTilesAgain/issues/49)** — for usage and time in app.
-17. **[Investigate the iPhone report](https://github.com/rek/alphaTilesAgain/issues/50)** — deferred until after the first release.
+13. **[Fix missing tracker icons on 10 of 19 game screens](https://github.com/rek/alphaTilesAgain/issues/51)** — found during verification; affects the Thailand games, which are 5 of the 11 live today.
+14. **[Resolve stroke-data licensing](https://github.com/rek/alphaTilesAgain/issues/46)** — now owned; blocks release of the writing game until closed.
+15. **[Close the browser gaps](https://github.com/rek/alphaTilesAgain/issues/47)** — audio currently stays silent until the user taps something, some layouts overflow, and the app cannot be installed from the browser. **A launch blocker now that web is a first-release target.**
+16. **[Set up over-the-air updates](https://github.com/rek/alphaTilesAgain/issues/48)** — so content fixes reach users without a store review.
+17. **[Connect analytics](https://github.com/rek/alphaTilesAgain/issues/49)** — for usage and time in app.
+18. **[Investigate the iPhone report](https://github.com/rek/alphaTilesAgain/issues/50)** — deferred until after the first release.
 
 ---
 
@@ -149,13 +150,13 @@ Estimates below are in **working days of focused effort**, not calendar time. Th
 
 | Phase | Work | Effort |
 |---|---|---|
-| **1. Quick wins** | Switch on the built games (issues 1–3), game names in the pack, contact address, close out the writing-audio change | **7–10 days** |
+| **1. Quick wins** | Switch on the built games, game names in the pack, contact address, close out the writing-audio change, fix the tracker icons | **8–11 days** |
 | **2. Web launch readiness** | Close the browser gaps — audio unlock, layout overflow, installable app (issue 14) | **4–6 days** |
 | **3. New features** | Self-test mode, feedback page, settings screen, children/adult split (issues 8–11) | **16–21 days** |
 | **4. Release preparation** | Analytics, over-the-air updates, Play Store listing, release QA | **8–11 days** |
-| | **Total** | **35–48 days** |
+| | **Total** | **36–49 days** |
 
-Add a contingency of roughly a quarter for integration, bug-fixing and the QA that always surfaces late, and the realistic figure is **44–59 working days** of focused effort.
+Add a contingency of roughly a quarter for integration, bug-fixing and the QA that always surfaces late, and the realistic figure is **45–60 working days** of focused effort.
 
 ### What that means in dates
 
