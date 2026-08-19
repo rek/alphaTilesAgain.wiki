@@ -137,6 +137,52 @@ Seventeen issues, grouped by the kind of work. The first group is deliberately f
 
 ---
 
+## Timeline
+
+### How these estimates were made
+
+Rather than guess, we measured how quickly work has actually moved on this codebase. Two comparable pieces of work — the syllable game and the numerals game — each took about **three working days** end to end. The stroke-tracing game, which needed new rendering technology and a third-party component, took roughly four times longer. We have used those two rates: routine work at the observed pace, and anything genuinely new at three to four times that.
+
+Estimates below are in **working days of focused effort**, not calendar time. The conversion to dates depends entirely on how much time is allocated each week, so we have given both.
+
+### By phase
+
+| Phase | Work | Effort |
+|---|---|---|
+| **1. Quick wins** | Switch on the built games (issues 1–3), fix the writing-practice audio, game names in the pack, contact address | **8–11 days** |
+| **2. Web launch readiness** | Close the browser gaps — audio unlock, layout overflow, installable app (issue 14) | **4–6 days** |
+| **3. New features** | Self-test mode, feedback page, settings screen, children/adult split (issues 8–11) | **16–21 days** |
+| **4. Release preparation** | Analytics, over-the-air updates, Play Store listing, release QA | **8–11 days** |
+| | **Total** | **36–49 days** |
+
+Add a contingency of roughly a quarter for integration, bug-fixing and the QA that always surfaces late, and the realistic figure is **45–60 working days** of focused effort.
+
+### What that means in dates
+
+| Time allocated | First release |
+|---|---|
+| Full-time (5 days/week) | About 9–12 weeks from start |
+| Half-time (2.5 days/week) | About 18–24 weeks from start |
+
+If work resumes at the start of September 2026 on a full-time basis, the first release lands around **mid-November to early December 2026**. At half-time it moves into **February 2027**.
+
+We would rather give you this range than a single date. If you need a fixed commitment, the safe public figure is the top of the range.
+
+### What is not included
+
+- **The adult daily-phrase content.** Your team writes and records this. Until it exists the adult track cannot be built, and the schedule above assumes it arrives before Phase 3.
+- **iPhone support.** Deferred by decision; roughly 3–5 further days once investigated.
+- **Crash reporting.** Recommended before a public release but not currently in the issue list; about 3 days.
+- **Ongoing maintenance** after launch — content updates, bug fixes, store resubmissions.
+
+### What could move the date
+
+- **The stroke-data licensing question.** It blocks the writing-practice game specifically, not the whole release. If it cannot be resolved we would ship without that game and add it later.
+- **Switching games on may surface bugs.** The mechanics were built and tested, but several have never run against Chinese characters. The word-search and Wordle-style games are the most likely to need work — this is why Phase 1 carries a range rather than a fixed number.
+- **Content arriving late.** The resources list, the contact address and the adult phrases are all waiting on you, and two of them gate features.
+
+---
+
 ## Decisions taken
 
 Recorded so you can correct any of them before we build.
