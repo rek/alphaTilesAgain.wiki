@@ -4,6 +4,8 @@
 
 We reviewed every goal and scope item you sent against what is actually built. The short version: the game engine is well ahead of the Cantonese content. Most of what you asked for already exists in code and is waiting on a configuration file and some recordings.
 
+This document also records the decisions we have taken on your behalf, so you can correct any of them before we build.
+
 ---
 
 ## The headline
@@ -13,7 +15,7 @@ We reviewed every goal and scope item you sent against what is actually built. T
 | **19** | game mechanics built and tested |
 | **3** | of those switched on for Cantonese |
 | **11** | playable games in the app today |
-| **2** | scope items with nothing built yet |
+| **~20** | games targeted for the first release |
 
 **The engine is far ahead of the Cantonese pack.** Nineteen distinct game mechanics are finished — picture matching, memory, word search, a Wordle-style character game, listening bingo, stroke tracing and more. The Cantonese language pack currently switches on three of them, giving eleven playable games.
 
@@ -39,117 +41,127 @@ The multiple-choice listening game is live (5 of the 11 games). Also ready but o
 
 ### Writing practice — *Live, but blocked*
 
-Stroke-order tracing ships today across 3 games with 164 characters of stroke data. Two problems: it plays the **wrong audio** — trace 女 and you hear the full phrase for "daughter" rather than the character — and a licensing question on the stroke data is unresolved and blocks public release.
+Stroke-order tracing ships today across 3 games with 164 characters of stroke data. Two problems: it plays the **wrong audio** — trace 女 and you hear the full phrase for "daughter" rather than the character — and a licensing question on the stroke data is unresolved and blocks public release. Both now have an owner (see Decisions).
 
 ### Comment / feedback page — *Not built*
 
-Nothing exists. The only route for a user to report anything is a developer link buried in the About screen. Needs design and a decision on where the comments go.
+Nothing exists. The only route for a user to report anything is a developer link buried in the About screen. **Decided:** feedback opens the device mail app addressed to a monitored address — no server to build or run. One thing we need from you: the contact address in the Cantonese pack is still the placeholder `yue@example.com`.
 
-### Index page linking to games — *Needs a decision*
+### Index page linking to games — *Decided, small build*
 
-There is a menu, but it shows games as unlabelled coloured squares in a grid — inherited from the original app. It works, but it is not a browsable index with names. We need your call on whether this meets the intent.
+There is a menu, but it shows games as unlabelled coloured squares in a grid — inherited from the original app. **Decided:** add names to the doors, with a settings toggle to turn names off again for younger learners who do the colour recognition instead. Note this brings a small settings screen with it — the app has no user-facing settings page today.
 
 ### Introduction for teachers & self-learners — *Shell only*
 
 An About screen and a Resources screen both exist and work — but the Cantonese resources list is completely empty, so the Resources screen shows nothing. A first-launch walkthrough is specified but not built.
 
-### Self tests — *Not built*
+### Self tests — *Not built, now specified*
 
-Nothing exists. Games score points, but there is no assessment mode and no results view. Needs design before any code — see Q3.
+Nothing exists today. **Decided:** an ungraded self-check — the learner answers a run of questions, sees their own score at the end, and nothing is stored or reported to anyone. No history, no teacher visibility. This is the smallest build and the lowest-pressure design; if you later want progress tracked over time we can add it without redoing the work.
 
 ---
 
 ## Your goals, item by item
 
-The teaching goals are in good shape. The two structural goals — audience levels and live content updates — are where the genuine design work sits.
-
 | Goal | State | Detail |
 |---|---|---|
 | Interactive, including writing practice | Nearly there | Delivered, pending the audio fix and the licensing sign-off on stroke data. |
-| **Two levels — children and adults** | **Not designed** | There is no notion of audience anywhere in the app. Content difficulty stages and per-game difficulty settings exist, but nothing splits the experience by who is using it. **This is the largest open design question in your list** — see Q1. |
+| **Two levels — children and adults** | **Design agreed, not built** | Nothing in the app splits by audience today. Our recommended approach and an important caution are set out in the next section. |
 | Reading / hearing / writing / memorising | Covered | All four learning modes have a finished mechanic. Memorising (the pairs game) is among those not yet switched on. |
-| Easy to difficult progression | Mechanism only | The machinery exists — content is tagged by stage, and each game has a difficulty setting. What is missing is the curriculum itself: someone deciding the Cantonese running order. Currently the 11 games are in a hand-set order. |
-| Adult content with daily useful phrases | Content gap | The word list is 122 single words with no phrases. This needs writing and recording by your team — see Q2. |
-| Cross-platform app | At risk | The app builds for iPhone, Android and web from one codebase. However, an open report says *the game does not work on iPhone* and we have not yet reproduced it. Browser support also has known gaps. See Q6. |
-| Content modifiable in response to users | Rebuild required | Content lives in editable text files, so changes are easy to make — but today they require a new app build and a store release. Delivering content updates over the internet is specified but not built. See Q5. |
-| Monitor downloads and time in app | Groundwork done | The measurement plumbing is written throughout the app but is not connected to any analytics service — currently it records nothing. Connecting it is well-specified work. Download numbers come from the App Store and Play Store consoles directly. |
+| Easy to difficult progression | Mechanism only | The machinery exists — content is tagged by stage, and each game has a difficulty setting. What is missing is the curriculum itself: someone deciding the Cantonese running order. |
+| Adult content with daily useful phrases | Content gap | The word list is 122 single words with no phrases. **Decided:** your team writes and records these, as you did for the writing-practice recordings. Nothing on the adult track can start until that content exists. |
+| Cross-platform app | On track for Android + web | **Decided:** Android and web browser are the first-release targets. iPhone is deferred — there is an open report that the game does not work there, and we will investigate after launch rather than hold the release. |
+| Content modifiable in response to users | Approach decided | **Decided:** over-the-air updates. Content changes reach users in hours without an app-store review, and we avoid building a full content-delivery system. A store release is still needed for changes to the app itself. |
+| Monitor downloads and time in app | Groundwork done | The measurement plumbing is written throughout the app but is not connected to any analytics service — currently it records nothing. Connecting it is well-specified work. Download numbers come from the Play Store console directly. |
+
+---
+
+## The children / adult split — recommendation and a caution
+
+This was the largest open question in your goal list, because nothing in the app currently has any notion of who is using it. Four ways to build it:
+
+| Approach | What the user sees | Cost |
+|---|---|---|
+| **Choose at launch** *(recommended)* | A one-time choice, saved to the profile and changeable later. Each track has its own menu and its own vocabulary. | Largest |
+| Same games, different content | One menu, one set of games; only the words differ underneath. | Small |
+| Two sections in one menu | A single menu split into two labelled bands, both always visible. | Medium |
+| Difficulty only | No audience concept — just an easy track and a harder one, using machinery that already exists. | Smallest |
+
+**We recommend choosing at launch.** It is the only option that lets the two tracks diverge properly — different games, different vocabulary, different pacing — rather than forcing adults and children through the same sequence with the words swapped out.
+
+### The caution
+
+The obvious way to build this is a screen asking "are you a child or an adult?", and the obvious risk follows immediately: an adult beginner is then asked to work through material openly labelled as children's. Reading ability is not age. An adult who reads little is not a child, and being treated as one is the fastest way to lose them — particularly in a class they have chosen to attend.
+
+So we suggest building the split but never surfacing it as a ranking:
+
+- **Name the tracks for their content, not their audience.** Something like *everyday Cantonese* and a playful name for the children's track — not "beginner" and "advanced", and not "children" and "adults".
+- **Do not present one as a lower rung of the other.** The two are parallel, not sequential. An adult starting from zero is doing the adult track from its beginning, not the children's track.
+- **Keep the underlying characters shared.** The foundational characters are the same for everyone; what differs is the context they appear in — daily phrases and adult imagery on one side, play on the other. This is also why it is affordable: the content overlaps heavily.
+
+We would like your view on the naming before we build, since it is the part that carries the risk.
 
 ---
 
 ## Proposed work, as GitHub issues
 
-Fourteen issues, grouped by what kind of work they are. The first group is deliberately first: it is cheap, needs no engineering design, and delivers three of your scope items.
+Seventeen issues, grouped by the kind of work. The first group is deliberately first: it is cheap, needs no engineering design, and delivers three of your scope items.
 
 ### Content & configuration — no engineering
 
-*Unblocks three scope items by editing the language pack. The mechanics are already built and tested.*
+*Unblocks three scope items by editing the language pack. The mechanics are already built and tested. Target: about 20 games in total.*
 
-1. **Switch on picture-matching games for Cantonese** — add pairs, scatter and picture-to-word games to the pack's game list. Images already exist.
-2. **Switch on character-matching games for Cantonese** — add build-the-word, syllable segmentation, the Wordle-style game and find-the-missing-character.
-3. **Switch on the remaining audio games for Cantonese** — add listening bingo, the sliding-tile game and the browse-and-listen reference screens.
-4. **Populate the Resources list** — it is currently empty, which leaves the teacher and self-learner screen blank.
-5. **Author adult daily-phrase content** — new words, phrases and recordings. Needs your team; blocks the adult track.
+1. **Switch on picture-matching games** — pairs, scatter and picture-to-word. Images already exist.
+2. **Switch on character-matching games** — build-the-word, syllable segmentation, the Wordle-style game, find-the-missing-character.
+3. **Switch on the remaining audio games** — listening bingo, the sliding-tile game, the browse-and-listen screens.
+4. **Add game names to the language pack** — needed for the labelled menu.
+5. **Populate the Resources list** — currently empty, which leaves the teacher and self-learner screen blank.
+6. **Replace the placeholder contact address** — `yue@example.com` is what ships today, and the feedback feature depends on it.
+7. **Author adult daily-phrase content** — written and recorded by your team. Blocks the adult track.
 
-### New features — design needed first
+### New features
 
-*These do not exist in any form. Each needs a decision from you before we can estimate.*
-
-6. **Feedback and comment page** — depends on where comments should be delivered (Q4).
-7. **Self-test mode and results** — depends on whether tests are graded and reported (Q3).
-8. **Children / adult audience split** — the structural question in your goal list. Touches the menu, the player profile and the curriculum (Q1).
-9. **Named game index page** — only if the current coloured-door menu is not sufficient (Q7).
+8. **Feedback page** — opens the device mail app to the contact address.
+9. **Self-test mode** — ungraded, score shown at the end, nothing stored.
+10. **Children / adult track split** — design first, per the section above.
+11. **Settings screen with a game-names toggle** — the app has no settings page today.
 
 ### Finishing work already in progress
 
-*Started or fully specified; needs completing or unblocking.*
-
-10. **Fix the writing-practice audio** — play the character, not the phrase containing it. Your replacement recordings are already in hand.
-11. **Resolve stroke-data licensing** — currently unowned and blocking public release of the writing game.
-12. **Investigate the iPhone report** — not yet reproduced; threatens the cross-platform goal.
-13. **Connect analytics for usage and time in app** — plumbing is written; needs connecting to a service.
-14. **Content updates over the internet** — removes the app-store round trip for content changes (Q5).
-
----
-
-## What we need from you
-
-These block work rather than merely informing it. Q1 is the one that shapes the most.
-
-**Q1. What does "two levels, children and adults" mean in the app?**
-Separate sections chosen at first launch? The same games with different word lists? A different set of games entirely? Should a child ever be able to reach adult content, and vice versa? This decision affects the menu, the saved profile and the whole curriculum, so we would rather decide it once than retrofit it.
-
-**Q2. Who writes and records the adult daily phrases?**
-The word list today is 122 single words. Phrases need writing, translating and recording by a native speaker. Nothing on the adult track can be built until we know the shape and volume of that content.
-
-**Q3. What is a "self test"?**
-Is it graded with a score the learner sees? Is the result stored and shown to a teacher? Is it a formal assessment, or just untimed practice with no pressure? These produce quite different builds.
-
-**Q4. Where should feedback and comments go?**
-There is no server behind this app today. So: an email to a named address, an online form, or something we host? The last option means building and running a backend, which is a materially bigger commitment.
-
-**Q5. How quickly must content changes reach users?**
-Today a content change means a new app build and store review — think one to two weeks. Same-day updates are possible but require building a content-delivery mechanism. Which do you need?
-
-**Q6. Which platforms matter for the first release?**
-There is an open report that the game does not work on iPhone. If iPhone is essential for launch we should prioritise investigating it now; if Android leads, we can sequence differently.
-
-**Q7. Is the current game menu acceptable as your "index page"?**
-It shows games as coloured squares without names — inherited from the original app. We can build a named, browsable list instead, but only if the current one falls short of what you pictured.
-
-**Q8. How many games do you want in total?**
-Eleven today; nineteen mechanics are available and each can be configured several ways, so thirty or more is realistic. More games means more content and more testing, so it helps to aim at a number.
-
-**Q9. Who owns the stroke-data licensing decision?**
-This is the only item that outright blocks releasing the writing-practice game. It needs a named person, not a team.
+12. **Fix the writing-practice audio** — play the character, not the phrase containing it. Your replacement recordings are already in hand.
+13. **Resolve stroke-data licensing** — now owned; blocks release of the writing game until closed.
+14. **Close the browser gaps** — audio currently stays silent until the user taps something, some layouts overflow, and the app cannot be installed from the browser. **A launch blocker now that web is a first-release target.**
+15. **Set up over-the-air updates** — so content fixes reach users without a store review.
+16. **Connect analytics** — for usage and time in app.
+17. **Investigate the iPhone report** — deferred until after the first release.
 
 ---
 
-## What we would do next
+## Decisions taken
 
-- **This week, without needing you:** fix the writing-practice audio, and switch on the picture, character and audio games that are already built.
-- **This week, needing a name from you:** start the stroke-data licensing conversation, and get the iPhone report reproduced.
-- **Once Q1 and Q3 are answered:** design the children/adult split and the self-test mode. These are the only two items where we cannot estimate until you decide.
-- **Ahead of release:** connect analytics and prepare the store listings.
+Recorded so you can correct any of them before we build.
+
+| | Decision |
+|---|---|
+| Two levels | Choose the track at launch; name the tracks for content, not audience. **Your view wanted on naming.** |
+| Adult phrases | Your team writes and records them. |
+| Self tests | Ungraded self-check. Score shown once, nothing stored, no teacher reporting. |
+| Feedback | Opens the device mail app to a monitored address. No server. |
+| Content updates | Over-the-air, so changes land in hours rather than after a store review. |
+| Platforms | Android and web browser for the first release. iPhone deferred. |
+| Index page | Names on the doors, with a settings toggle to hide them. |
+| Game count | About 20 for the first release, up from 11. |
+| Stroke-data licensing | Owned by the development side; we will close it. |
+
+---
+
+## What happens next
+
+- **Now, without needing you:** fix the writing-practice audio, switch on the games that are already built, and close the licensing question.
+- **Now, because web is a launch target:** fix the browser audio gap — today the app is silent in a browser until the user taps something.
+- **Waiting on you:** the adult phrase content, the resources list, a real contact address, and your view on the track naming.
+- **Then:** the children/adult split, self tests, the feedback page and the settings screen.
+- **Ahead of release:** connect analytics, set up over-the-air updates, prepare the Play Store listing.
 
 ---
 
