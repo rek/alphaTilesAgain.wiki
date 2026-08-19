@@ -12,12 +12,12 @@ This document also records the decisions we have taken on your behalf, so you ca
 
 | | |
 |---|---|
-| **19** | game mechanics built and tested |
+| **18** | game mechanics built and tested |
 | **3** | of those switched on for Cantonese |
 | **11** | playable games in the app today |
 | **~20** | games targeted for the first release |
 
-**The engine is far ahead of the Cantonese pack.** Nineteen distinct game mechanics are finished — picture matching, memory, word search, a Wordle-style character game, listening bingo, stroke tracing and more. The Cantonese language pack currently switches on three of them, giving eleven playable games.
+**The engine is far ahead of the Cantonese pack.** Eighteen distinct game mechanics are finished — picture matching, memory, word search, a Wordle-style character game, listening bingo, stroke tracing and more. The Cantonese language pack currently switches on three of them, giving eleven playable games.
 
 Turning on the rest is largely a content job, not an engineering one: adding rows to a spreadsheet-like file in the language pack. That means several of your scope items can be delivered quickly, and the real remaining work is narrower than the goal list suggests.
 
@@ -29,7 +29,7 @@ Eight scope items. Four are essentially built and waiting on configuration, two 
 
 ### Picture matching games, various formats — *Built, not switched on*
 
-Four mechanics ready: a memory/pairs game, a word-and-image scatter game, a pick-the-word-from-the-picture game, and a configurable multiple-choice game. None are switched on for Cantonese. You have 129 word images covering the 122-word list, so the content is there.
+Four mechanics ready: a memory/pairs game, a word-and-image scatter game, a pick-the-word-from-the-picture game, and a configurable multiple-choice game. None are switched on for Cantonese. You have 129 word images covering all 121 words, so the content is there.
 
 ### Character matching games, various formats — *Built, not switched on*
 
@@ -41,7 +41,7 @@ The multiple-choice listening game is live (5 of the 11 games). Also ready but o
 
 ### Writing practice — *Live, but blocked*
 
-Stroke-order tracing ships today across 3 games with 164 characters of stroke data. Two problems: it plays the **wrong audio** — trace 女 and you hear the full phrase for "daughter" rather than the character — and a licensing question on the stroke data is unresolved and blocks public release. Both now have an owner (see Decisions).
+Stroke-order tracing ships today across 3 games with 164 characters of stroke data. The per-character audio fix has **already landed** — tracing 女 now plays 女. One item remains: a licensing question on the stroke data, which is unresolved and blocks public release. It now has an owner (see Decisions).
 
 ### Comment / feedback page — *Not built*
 
@@ -65,11 +65,11 @@ Nothing exists today. **Decided:** an ungraded self-check — the learner answer
 
 | Goal | State | Detail |
 |---|---|---|
-| Interactive, including writing practice | Nearly there | Delivered, pending the audio fix and the licensing sign-off on stroke data. |
+| Interactive, including writing practice | Nearly there | Delivered. Only the licensing sign-off on the stroke data remains. |
 | **Two levels — children and adults** | **Design agreed, not built** | Nothing in the app splits by audience today. Our recommended approach and an important caution are set out in the next section. |
 | Reading / hearing / writing / memorising | Covered | All four learning modes have a finished mechanic. Memorising (the pairs game) is among those not yet switched on. |
 | Easy to difficult progression | Mechanism only | The machinery exists — content is tagged by stage, and each game has a difficulty setting. What is missing is the curriculum itself: someone deciding the Cantonese running order. |
-| Adult content with daily useful phrases | Content gap | The word list is 122 single words with no phrases. **Decided:** your team writes and records these, as you did for the writing-practice recordings. Nothing on the adult track can start until that content exists. |
+| Adult content with daily useful phrases | Content gap | The word list is 121 single words with no phrases. **Decided:** your team writes and records these, as you did for the writing-practice recordings. Nothing on the adult track can start until that content exists. |
 | Cross-platform app | On track for Android + web | **Decided:** Android and web browser are the first-release targets. iPhone is deferred — there is an open report that the game does not work there, and we will investigate after launch rather than hold the release. |
 | Content modifiable in response to users | Approach decided | **Decided:** over-the-air updates. Content changes reach users in hours without an app-store review, and we avoid building a full content-delivery system. A store release is still needed for changes to the app itself. |
 | Monitor downloads and time in app | Groundwork done | The measurement plumbing is written throughout the app but is not connected to any analytics service — currently it records nothing. Connecting it is well-specified work. Download numbers come from the Play Store console directly. |
@@ -128,7 +128,7 @@ Seventeen issues, grouped by the kind of work. All are now open on GitHub under 
 
 ### Finishing work already in progress
 
-12. **[Fix the writing-practice audio](https://github.com/rek/alphaTilesAgain/issues/45)** — play the character, not the phrase containing it. Your replacement recordings are already in hand.
+12. **[Close out the writing-practice audio change](https://github.com/rek/alphaTilesAgain/issues/45)** — the fix has already landed; this is verification and housekeeping.
 13. **[Resolve stroke-data licensing](https://github.com/rek/alphaTilesAgain/issues/46)** — now owned; blocks release of the writing game until closed.
 14. **[Close the browser gaps](https://github.com/rek/alphaTilesAgain/issues/47)** — audio currently stays silent until the user taps something, some layouts overflow, and the app cannot be installed from the browser. **A launch blocker now that web is a first-release target.**
 15. **[Set up over-the-air updates](https://github.com/rek/alphaTilesAgain/issues/48)** — so content fixes reach users without a store review.
@@ -149,13 +149,13 @@ Estimates below are in **working days of focused effort**, not calendar time. Th
 
 | Phase | Work | Effort |
 |---|---|---|
-| **1. Quick wins** | Switch on the built games (issues 1–3), fix the writing-practice audio, game names in the pack, contact address | **8–11 days** |
+| **1. Quick wins** | Switch on the built games (issues 1–3), game names in the pack, contact address, close out the writing-audio change | **7–10 days** |
 | **2. Web launch readiness** | Close the browser gaps — audio unlock, layout overflow, installable app (issue 14) | **4–6 days** |
 | **3. New features** | Self-test mode, feedback page, settings screen, children/adult split (issues 8–11) | **16–21 days** |
 | **4. Release preparation** | Analytics, over-the-air updates, Play Store listing, release QA | **8–11 days** |
-| | **Total** | **36–49 days** |
+| | **Total** | **35–48 days** |
 
-Add a contingency of roughly a quarter for integration, bug-fixing and the QA that always surfaces late, and the realistic figure is **45–60 working days** of focused effort.
+Add a contingency of roughly a quarter for integration, bug-fixing and the QA that always surfaces late, and the realistic figure is **44–59 working days** of focused effort.
 
 ### What that means in dates
 
@@ -203,7 +203,7 @@ Recorded so you can correct any of them before we build.
 
 ## What happens next
 
-- **Now, without needing you:** fix the writing-practice audio, switch on the games that are already built, and close the licensing question.
+- **Now, without needing you:** switch on the games that are already built, and close the licensing question.
 - **Now, because web is a launch target:** fix the browser audio gap — today the app is silent in a browser until the user taps something.
 - **Waiting on you:** the adult phrase content, the resources list, a real contact address, and your view on the track naming.
 - **Then:** the children/adult split, self tests, the feedback page and the settings screen.
@@ -211,4 +211,4 @@ Recorded so you can correct any of them before we build.
 
 ---
 
-*Prepared 19 August 2026 from a review of the codebase, the specification archive and the open issue list. Figures — 19 mechanics, 11 configured games, 122 words, 129 images, 164 stroke characters, 165 syllable recordings — were read directly from the repository, not estimated.*
+*Prepared 19 August 2026 from a review of the codebase, the specification archive and the open issue list. Figures — 18 mechanics, 11 configured games, 121 words, 129 images, 164 stroke characters, 165 syllable recordings — were read directly from the repository, not estimated.*
